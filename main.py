@@ -28,7 +28,7 @@ def main() -> None:
 
     pooch.hashes.ALGORITHMS_AVAILABLE['dummy'] = _DummyHash
     try:
-        options = pooch.retrieve(  # pyright: ignore[ reportUnknownMemberType]
+        options = pooch.retrieve(  # pyright: ignore[reportUnknownMemberType]
             'https://download.logitech.com.cn/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer_offline.exe',
             'dummy:hash',
             downloader=_downloader,
@@ -93,7 +93,7 @@ class _DummyHash:
 
 
 def _links(cfg: object) -> Iterator[tuple[str, str]]:
-    adapter = pydantic.TypeAdapter[_Config](_Config)
+    adapter = pydantic.TypeAdapter(_Config)
     for k, v in adapter.validate_python(cfg).items():
         if isinstance(v, str):
             yield k, v
